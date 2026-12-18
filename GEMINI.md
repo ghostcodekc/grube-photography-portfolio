@@ -45,6 +45,7 @@ A photography portfolio website for Andrew Grube, featuring a gallery, services,
 - **Routing**: Support both clean URLs (e.g., `/about`) and static extensions (e.g., `/about.html`) in `server.js`.
 - **Base Paths**: Use `<%= basePath %>` in templates.
 - **Styling**: Prefer Tailwind utility classes. Output generated to `public/assets/css/output.css`.
+- **Design System**: Warm archival light palette (`paper` surfaces `#f7f4ee` / `#fdfbf7` / `#efe9df`, `ink` text `#1f1b16` / `#5e554a` / `#7b7266`, forest green accent `#14532d`), `Instrument Serif` display titles paired with `Inter` UI copy.
 
 ## Documentation Mandate
 - **Maintenance**: This `GEMINI.md` file is the primary source of truth. It **MUST** be updated immediately following any significant changes.

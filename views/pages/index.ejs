@@ -1,25 +1,24 @@
 <!doctype html>
 <html lang="en">
-<head>
   <title>Andrew Grube Photography - Home</title>
   <%- include('../partials/header') %>
-</head>
-<body class="bg-gradient-to-t from-indigo-500 from-10% via-sky-500 via-30% to-emerald-500 to-90% flex flex-col min-h-screen">
-  <%- include('../partials/sidebar') %>
-  <div class="content lg:ml-100 mt-4 lg:mr-5 py-4 px-4 flex-1">
-    <div id="gallery">
+<body class="bg-paper-bg text-ink-primary font-sans antialiased flex flex-col min-h-screen">
+  <%- include('../partials/sidebar', { currentPage: 'home' }) %>
+  <main class="content lg:ml-64 py-6 px-6 lg:py-8 lg:px-8 flex-1">
+    <div id="gallery" class="max-w-[1440px]">
       <% 
         const heroImage = gallery.find(img => img.isHero);
         const gridImages = gallery.filter(img => !img.isHero);
       %>
 
       <% if (heroImage) { %>
-      <div class="grid grid-cols-1">
-        <div class="overflow-hidden rounded-lg">
+      <figure class="p-2 bg-paper-card border border-[#1f1b16]/[0.08] rounded-xl">
+        <div class="overflow-hidden rounded-[4px]">
           <a href="assets/images/full/general/<%= heroImage.id %>.webp" 
              data-pswp-width="<%= heroImage.width %>" 
              data-pswp-height="<%= heroImage.height %>" 
-             target="_blank">
+             target="_blank"
+             class="block focus:outline-none focus-visible:ring-2 focus-visible:ring-default-color">
             <picture>
               <source srcset="assets/images/thumbs/general/<%= heroImage.id %>-small.avif" type="image/avif" media="(max-width: 600px)">
               <source srcset="assets/images/thumbs/general/<%= heroImage.id %>-medium.avif" type="image/avif" media="(max-width: 1200px)">
@@ -27,36 +26,47 @@
               <source srcset="assets/images/thumbs/general/<%= heroImage.id %>-small.webp" type="image/webp" media="(max-width: 600px)">
               <source srcset="assets/images/thumbs/general/<%= heroImage.id %>-medium.webp" type="image/webp" media="(max-width: 1200px)">
               <source srcset="assets/images/thumbs/general/<%= heroImage.id %>.webp" type="image/webp" media="(min-width: 1201px)">
-              <img src="assets/images/thumbs/general/<%= heroImage.id %>.webp" alt="<%= heroImage.alt %>" class="w-full h-[50vh] object-cover" fetchpriority="high" loading="eager">
+              <img src="assets/images/thumbs/general/<%= heroImage.id %>.webp" alt="<%= heroImage.alt %>" class="w-full h-[50vh] object-cover transition-opacity duration-150 ease-unslop hover:opacity-95" fetchpriority="high" loading="eager">
             </picture>
           </a>
         </div>
-      </div>
+        <figcaption class="mt-2 px-1 text-xs text-ink-secondary">
+          <%= heroImage.title %>
+        </figcaption>
+      </figure>
       <% } %>
 
       <!-- Photo Gallery -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-3">
-        <% gridImages.forEach(img => { %>
-        <div class="overflow-hidden rounded-lg">
-          <a href="assets/images/full/general/<%= img.id %>.webp" 
-             data-pswp-width="<%= img.width %>" 
-             data-pswp-height="<%= img.height %>" 
-             target="_blank">
-            <picture>
-              <source srcset="assets/images/thumbs/general/<%= img.id %>-thumb-small.avif" type="image/avif" media="(max-width: 600px)">
-              <source srcset="assets/images/thumbs/general/<%= img.id %>-thumb-medium.avif" type="image/avif" media="(max-width: 1200px)">
-              <source srcset="assets/images/thumbs/general/<%= img.id %>-thumb.avif" type="image/avif" media="(min-width: 1201px)">
-              <source srcset="assets/images/thumbs/general/<%= img.id %>-thumb-small.webp" type="image/webp" media="(max-width: 600px)">
-              <source srcset="assets/images/thumbs/general/<%= img.id %>-thumb-medium.webp" type="image/webp" media="(max-width: 1200px)">
-              <source srcset="assets/images/thumbs/general/<%= img.id %>-thumb.webp" type="image/webp" media="(min-width: 1201px)">
-              <img src="assets/images/thumbs/general/<%= img.id %>-thumb.webp" alt="<%= img.alt %>" class="w-full h-auto aspect-[4/3] object-cover" loading="lazy" decoding="async">
-            </picture>
-          </a>
-        </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
+        <% gridImages.forEach(img => { 
+             const displayTitle = img.title && !img.title.startsWith('Image ') ? img.title : 'Kansas City, Missouri';
+        %>
+        <figure class="p-2 bg-paper-card border border-[#1f1b16]/[0.08] rounded-xl">
+          <div class="overflow-hidden rounded-[4px]">
+            <a href="assets/images/full/general/<%= img.id %>.webp" 
+               data-pswp-width="<%= img.width %>" 
+               data-pswp-height="<%= img.height %>" 
+               target="_blank"
+               class="block focus:outline-none focus-visible:ring-2 focus-visible:ring-default-color">
+              <picture>
+                <source srcset="assets/images/thumbs/general/<%= img.id %>-thumb-small.avif" type="image/avif" media="(max-width: 600px)">
+                <source srcset="assets/images/thumbs/general/<%= img.id %>-thumb-medium.avif" type="image/avif" media="(max-width: 1200px)">
+                <source srcset="assets/images/thumbs/general/<%= img.id %>-thumb.avif" type="image/avif" media="(min-width: 1201px)">
+                <source srcset="assets/images/thumbs/general/<%= img.id %>-thumb-small.webp" type="image/webp" media="(max-width: 600px)">
+                <source srcset="assets/images/thumbs/general/<%= img.id %>-thumb-medium.webp" type="image/webp" media="(max-width: 1200px)">
+                <source srcset="assets/images/thumbs/general/<%= img.id %>-thumb.webp" type="image/webp" media="(min-width: 1201px)">
+                <img src="assets/images/thumbs/general/<%= img.id %>-thumb.webp" alt="<%= img.alt %>" class="w-full h-auto aspect-[4/3] object-cover transition-opacity duration-150 ease-unslop hover:opacity-95" loading="lazy" decoding="async">
+              </picture>
+            </a>
+          </div>
+          <figcaption class="mt-2 px-1 text-xs text-ink-secondary truncate">
+            <%= displayTitle %>
+          </figcaption>
+        </figure>
         <% }) %>
       </div>
     </div>
-  </div>
+  </main>
   <%- include('../partials/footer') %>
 </body>
 </html>

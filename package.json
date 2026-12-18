@@ -4,7 +4,7 @@
     "@types/node": "^22.10.6",
     "autoprefixer": "^10.2.6",
     "postcss": "^8.3.6",
-    "sharp": "^0.34.5",
+    "sharp": "^0.35.5",
     "tailwindcss": "^3.4.17",
     "ts-node": "^10.9.2",
     "typescript": "^5.7.3"
@@ -22,5 +22,8 @@
     "start": "node server.js",
     "build": "node build.js",
     "thumbs": "node generate-thumbs.js"
+  },
+  "allowScripts": {
+    "core-js@3.51.0": true
   }
 }

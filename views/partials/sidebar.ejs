@@ -1,73 +1,80 @@
+<% const activePage = typeof currentPage !== 'undefined' ? currentPage : ''; %>
 <!-- Sidebar for large screens -->
-  <div class="hidden lg:block lg:w-96 lg:h-full lg:bg-white lg:text-black lg:fixed">
-    <div class="py-2.5 px-10 text-3xl font-bold mt-28 font-instrument">ANDREW G.</div>
-    <nav class="mt-10">
-      <a href="<%= basePath %>index.html" class="block py-2.5 px-10 rounded transition duration-200 hover:bg-teal-700 hover:text-white">Home</a>
-      <a href="<%= basePath %>about.html" class="block py-2.5 px-10 rounded transition duration-200 hover:bg-teal-700 hover:text-white">About</a>
-      <a href="<%= basePath %>portraits.html" class="block py-2.5 px-10 rounded transition duration-200 hover:bg-teal-700 hover:text-white">Portraits</a>
-      <a href="<%= basePath %>services.html" class="block py-2.5 px-10 rounded transition duration-200 hover:bg-teal-700 hover:text-white">Services</a>
-	    <a href="https://andrewgrube.com" class="block py-2.5 px-10 rounded transition duration-200 hover:bg-teal-700 hover:text-white">Contact</a>
+<aside class="hidden lg:flex lg:flex-col lg:justify-between lg:w-64 lg:h-full lg:bg-paper-card lg:text-ink-primary lg:fixed lg:inset-y-0 lg:left-0 lg:border-r lg:border-[#1f1b16]/[0.08] lg:p-6">
+  <div>
+    <div class="pt-4 pb-8 px-3">
+      <a href="<%= basePath %>index.html" class="block font-instrument text-3xl font-normal tracking-[-0.02em] text-ink-primary leading-none focus:outline-none focus-visible:ring-2 focus-visible:ring-default-color rounded">Andrew Grube</a>
+      <p class="mt-2 text-xs font-mono text-ink-muted">Kansas City, MO</p>
+    </div>
+    <nav class="flex flex-col gap-1" aria-label="Primary navigation">
+      <a href="<%= basePath %>index.html" class="flex items-center h-9 px-3 rounded-lg text-sm transition-colors duration-150 ease-unslop focus:outline-none focus-visible:ring-2 focus-visible:ring-default-color <%= activePage === 'home' ? 'bg-paper-raised text-default-color font-medium border border-[#1f1b16]/[0.08]' : 'text-ink-secondary hover:bg-paper-raised hover:text-ink-primary' %>">Home</a>
+      <a href="<%= basePath %>about.html" class="flex items-center h-9 px-3 rounded-lg text-sm transition-colors duration-150 ease-unslop focus:outline-none focus-visible:ring-2 focus-visible:ring-default-color <%= activePage === 'about' ? 'bg-paper-raised text-default-color font-medium border border-[#1f1b16]/[0.08]' : 'text-ink-secondary hover:bg-paper-raised hover:text-ink-primary' %>">About</a>
+      <a href="<%= basePath %>portraits.html" class="flex items-center h-9 px-3 rounded-lg text-sm transition-colors duration-150 ease-unslop focus:outline-none focus-visible:ring-2 focus-visible:ring-default-color <%= activePage === 'portraits' ? 'bg-paper-raised text-default-color font-medium border border-[#1f1b16]/[0.08]' : 'text-ink-secondary hover:bg-paper-raised hover:text-ink-primary' %>">Portraits</a>
+      <a href="<%= basePath %>services.html" class="flex items-center h-9 px-3 rounded-lg text-sm transition-colors duration-150 ease-unslop focus:outline-none focus-visible:ring-2 focus-visible:ring-default-color <%= activePage === 'services' ? 'bg-paper-raised text-default-color font-medium border border-[#1f1b16]/[0.08]' : 'text-ink-secondary hover:bg-paper-raised hover:text-ink-primary' %>">Services</a>
+      <a href="https://andrewgrube.com" class="flex items-center h-9 px-3 rounded-lg text-sm text-ink-secondary transition-colors duration-150 ease-unslop hover:bg-paper-raised hover:text-ink-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-default-color">Contact</a>
     </nav>
-    <div class="absolute bottom-0 w-full p-4">
-      <hr class="my-4 border-gray-700">
-      <div class="flex justify-around">
-        <a href="https://www.github.com/ghostcodekc" aria-label="Link to Andrew Grube's Github" target="_blank" class="text-gray-500 hover:text-white">
+  </div>
+  <div class="pt-4 border-t border-[#1f1b16]/[0.08]">
+    <div class="flex items-center justify-between px-3">
+      <a href="https://www.github.com/ghostcodekc" aria-label="Andrew Grube on GitHub" target="_blank" rel="noopener" class="text-ink-muted transition-colors duration-150 ease-unslop hover:text-ink-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-default-color rounded p-1">
+        <i data-feather="github"></i>
+      </a>
+      <a href="https://www.linkedin.com/in/andrew-grube-%E2%98%81%25EF%25B8%258F-74124821" aria-label="Andrew Grube on LinkedIn" target="_blank" rel="noopener" class="text-ink-muted transition-colors duration-150 ease-unslop hover:text-ink-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-default-color rounded p-1">
+        <i data-feather="linkedin"></i>
+      </a>
+      <a href="https://www.instagram.com/ghostcodekc" aria-label="Andrew Grube on Instagram" target="_blank" rel="noopener" class="text-ink-muted transition-colors duration-150 ease-unslop hover:text-ink-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-default-color rounded p-1">
+        <i data-feather="instagram"></i>
+      </a>
+      <a href="mailto:andrewmgrube@gmail.com" aria-label="Email Andrew Grube" class="text-ink-muted transition-colors duration-150 ease-unslop hover:text-ink-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-default-color rounded p-1">
+        <i data-feather="at-sign"></i>
+      </a>
+    </div>
+  </div>
+</aside>
+
+<!-- Mobile header & menu -->
+<div class="lg:hidden">
+  <div class="bg-paper-card border-b border-[#1f1b16]/[0.08] flex items-center justify-between h-14 px-6">
+    <a href="<%= basePath %>index.html" class="font-instrument text-2xl font-normal text-ink-primary leading-none">Andrew Grube</a>
+    <button class="navbar-burger text-ink-secondary hover:text-ink-primary p-2 -mr-2 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-default-color" aria-label="Open menu">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"></path>
+      </svg>
+    </button>
+  </div>
+  <div class="navbar-menu hidden fixed inset-0 bg-paper-card z-50 flex flex-col justify-between p-6">
+    <div>
+      <div class="flex items-center justify-between h-10">
+        <span class="font-instrument text-2xl font-normal text-ink-primary leading-none">Andrew Grube</span>
+        <button class="navbar-close text-ink-secondary hover:text-ink-primary p-2 -mr-2 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-default-color" aria-label="Close menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <nav class="mt-8 flex flex-col gap-1" aria-label="Mobile navigation">
+        <a href="<%= basePath %>index.html" class="flex items-center h-10 px-3 rounded-lg text-sm transition-colors duration-150 ease-unslop <%= activePage === 'home' ? 'bg-paper-raised text-default-color font-medium border border-[#1f1b16]/[0.08]' : 'text-ink-secondary hover:bg-paper-raised hover:text-ink-primary' %>">Home</a>
+        <a href="<%= basePath %>about.html" class="flex items-center h-10 px-3 rounded-lg text-sm transition-colors duration-150 ease-unslop <%= activePage === 'about' ? 'bg-paper-raised text-default-color font-medium border border-[#1f1b16]/[0.08]' : 'text-ink-secondary hover:bg-paper-raised hover:text-ink-primary' %>">About</a>
+        <a href="<%= basePath %>portraits.html" class="flex items-center h-10 px-3 rounded-lg text-sm transition-colors duration-150 ease-unslop <%= activePage === 'portraits' ? 'bg-paper-raised text-default-color font-medium border border-[#1f1b16]/[0.08]' : 'text-ink-secondary hover:bg-paper-raised hover:text-ink-primary' %>">Portraits</a>
+        <a href="<%= basePath %>services.html" class="flex items-center h-10 px-3 rounded-lg text-sm transition-colors duration-150 ease-unslop <%= activePage === 'services' ? 'bg-paper-raised text-default-color font-medium border border-[#1f1b16]/[0.08]' : 'text-ink-secondary hover:bg-paper-raised hover:text-ink-primary' %>">Services</a>
+        <a href="https://andrewgrube.com" class="flex items-center h-10 px-3 rounded-lg text-sm text-ink-secondary transition-colors duration-150 ease-unslop hover:bg-paper-raised hover:text-ink-primary">Contact</a>
+      </nav>
+    </div>
+    <div class="pt-4 border-t border-[#1f1b16]/[0.08]">
+      <div class="flex items-center justify-around">
+        <a href="https://www.github.com/ghostcodekc" aria-label="Andrew Grube on GitHub" target="_blank" rel="noopener" class="text-ink-muted hover:text-ink-primary p-2">
           <i data-feather="github"></i>
         </a>
-        <a href="https://www.linkedin.com/in/andrew-grube-%E2%98%81%25EF%25B8%258F-74124821" aria-label="Link to Andrew Grube's LinkedIn" target="_blank" class="text-gray-500 hover:text-white">
+        <a href="https://www.linkedin.com/in/andrew-grube-%E2%98%81%25EF%25B8%258F-74124821" aria-label="Andrew Grube on LinkedIn" target="_blank" rel="noopener" class="text-ink-muted hover:text-ink-primary p-2">
           <i data-feather="linkedin"></i>
         </a>
-        <a href="https://www.instagram.com/ghostcodekc" aria-label="Link to Andrew Grube's Instagram" target="_blank">
+        <a href="https://www.instagram.com/ghostcodekc" aria-label="Andrew Grube on Instagram" target="_blank" rel="noopener" class="text-ink-muted hover:text-ink-primary p-2">
           <i data-feather="instagram"></i>
         </a>
-        <a href="mailto:andrewmgrube@gmail.com" aria-label="Click to E-Mail Andrew Grube">
+        <a href="mailto:andrewmgrube@gmail.com" aria-label="Email Andrew Grube" class="text-ink-muted hover:text-ink-primary p-2">
           <i data-feather="at-sign"></i>
         </a>
       </div>
     </div>
   </div>
-
-  <!-- Hamburger menu for small screens -->
-  <div class="lg:hidden">
-    <div class="navbar-burger bg-white flex items-center p-4">
-      <button class="text-gray-500 focus:outline-none" aria-label="Open the menu">
-        <svg class="w-6 h-6" fill="none" stroke="black" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
-        </svg>
-      </button>
-    </div>
-    <div class="navbar-menu hidden fixed inset-0 bg-white z-50">
-      <div class="flex justify-end p-4">
-        <button class="navbar-close text-white" aria-label="Close the menu">
-          <svg class="w-6 h-6" fill="none" stroke="black" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-          </svg>
-        </button>
-      </div>
-	  <div class="px-10 text-3xl font-bold mt-10 font-instrument">ANDREW G.</div>
-      <nav class="mt-10">
-        <a href="<%= basePath %>index.html" class="block py-2.5 px-10 rounded transition duration-200 hover:bg-teal-700 hover:text-white">Home</a>
-        <a href="<%= basePath %>about.html" class="block py-2.5 px-10 rounded transition duration-200 hover:bg-teal-700 hover:text-white">About</a>
-        <a href="<%= basePath %>portraits.html" class="block py-2.5 px-10 rounded transition duration-200 hover:bg-teal-700 hover:text-white">Portraits</a>
-        <a href="<%= basePath %>services.html" class="block py-2.5 px-10 rounded transition duration-200 hover:bg-teal-700 hover:text-white">Services</a>
-        <a href="https://andrewgrube.com" class="block py-2.5 px-10 rounded transition duration-200 hover:bg-teal-700 hover:text-white">Contact</a>
-      </nav>
-	  <div class="absolute bottom-0 w-full p-4">
-		<hr class="my-4 border-gray-700">
-		<div class="flex justify-around">
-      <a href="https://www.github.com/ghostcodekc" aria-label="Link to Andrew Grube's Github" target="_blank" class="text-gray-500 hover:text-white">
-        <i data-feather="github"></i>
-      </a>
-		  <a href="https://www.linkedin.com/in/andrew-grube-%E2%98%81%25EF%25B8%258F-74124821" aria-label="Link to Andrew Grube's LinkedIn" target="_blank" class="text-gray-500 hover:text-white">
-        <i data-feather="linkedin"></i>
-      </a>
-      <a href="https://www.instagram.com/ghostcodekc" aria-label="Link to Andrew Grube's Instagram" target="_blank">
-        <i data-feather="instagram"></i>
-      </a>
-      <a href="mailto:andrewmgrube@gmail.com" aria-label="Click to E-Mail Andrew Grube">
-        <i data-feather="at-sign"></i>
-      </a>
-		</div>
-	  </div>
-    </div>
-  </div>
+</div>

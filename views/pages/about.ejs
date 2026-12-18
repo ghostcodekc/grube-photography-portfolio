@@ -1,21 +1,20 @@
 <!doctype html>
 <html lang="en">
-<html>
   <title>Andrew Grube Photography - About</title>
-   <%- include('../partials/header') %>
-<body class="bg-gradient-to-t from-indigo-500 from-10% via-sky-500 via-30% to-emerald-500 to-90% flex flex-col min-h-screen">
-  <%- include('../partials/sidebar') %>
-  <div class="content lg:ml-96">
-    <div>
-        <div class="bg-gradient-to-t from-indigo-500 from-10% via-sky-500 via-30% to-emerald-500 to-90% h-screen flex flex-col items-center justify-center text-center">
-            <div class="text-white">
-              <h1 class="text-4xl font-bold">Coming Soon</h1>
-              <p class="mt-4 text-lg">We're working on something awesome!</p>
-            </div>
-          </div>
+  <%- include('../partials/header') %>
+<body class="bg-paper-bg text-ink-primary font-sans antialiased flex flex-col min-h-screen">
+  <%- include('../partials/sidebar', { currentPage: 'about' }) %>
+  <main class="content lg:ml-64 py-6 px-6 lg:py-8 lg:px-8 flex-1 flex items-center">
+    <div class="max-w-xl">
+      <p class="text-xs font-mono text-ink-muted">About</p>
+      <h1 class="mt-2 font-instrument text-4xl font-normal tracking-[-0.02em] text-ink-primary">Andrew Grube</h1>
+      <p class="mt-4 text-sm leading-6 text-ink-secondary">Portrait and architectural photographer based in Kansas City, Missouri. Biography and exhibition notes are being prepared for this archive.</p>
+      <div class="mt-6 flex items-center gap-3">
+        <a href="<%= basePath %>portraits.html" class="inline-flex items-center h-10 px-4 rounded-lg bg-default-color text-white text-sm font-medium transition-colors duration-150 ease-unslop hover:bg-[#0f4022] focus:outline-none focus-visible:ring-2 focus-visible:ring-default-color">View portraits</a>
+        <a href="mailto:andrewmgrube@gmail.com" class="inline-flex items-center h-10 px-4 rounded-lg bg-paper-raised border border-[#1f1b16]/[0.08] text-ink-primary text-sm font-medium transition-colors duration-150 ease-unslop hover:bg-paper-card focus:outline-none focus-visible:ring-2 focus-visible:ring-default-color">Email Andrew</a>
+      </div>
     </div>
-    </div>
-  </div>
+  </main>
   <%- include('../partials/footer') %>
 </body>
 </html>
